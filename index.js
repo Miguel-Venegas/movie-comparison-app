@@ -16,5 +16,23 @@ const fetchData = async (movieTitle) => {
             }
         });
 
-        return response.data;
+        console.log(response.data);
 };
+
+
+const input = document.querySelector('input');
+
+let timeoutId = null;
+
+const onInput = (event) => {
+
+    if (timeoutId) clearTimeout(timeoutId);
+    
+    timeoutId = setTimeout(() => {
+        fetchData(event.target.value);
+    }, 500);
+
+};
+
+input.addEventListener('input', onInput);
+
